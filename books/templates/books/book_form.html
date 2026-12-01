@@ -1,0 +1,34 @@
+{% extends "books/base.html" %}
+
+{% block title %}{{ page_title }} · Reading list{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <a class="back-link" href="{% url 'books:list' %}">← Back to your books</a>
+    <h1>{{ page_title }}</h1>
+    {% if book %}<p class="intro">Update the details for {{ book.title }}.</p>{% endif %}
+    <form class="book-form" method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="field">
+            <label for="{{ form.title.id_for_label }}">Title</label>
+            {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+        <div class="field">
+            <label for="{{ form.author.id_for_label }}">Author</label>
+            {{ form.author }}
+            {{ form.author.errors }}
+        </div>
+        <div class="field">
+            <label for="{{ form.status.id_for_label }}">Reading status</label>
+            {{ form.status }}
+            {{ form.status.errors }}
+        </div>
+        <div class="form-actions">
+            <button class="button" type="submit">Save book</button>
+            <a class="button button-plain" href="{% url 'books:list' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

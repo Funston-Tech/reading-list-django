@@ -1,0 +1,18 @@
+{% extends "books/base.html" %}
+
+{% block title %}Remove {{ book.title }} · Reading list{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <a class="back-link" href="{% url 'books:list' %}">← Back to your books</a>
+    <h1>Remove this book?</h1>
+    <p class="intro"><strong>{{ book.title }}</strong> by {{ book.author }} will be removed from your reading list.</p>
+    <form class="book-form" method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button class="button button-danger" type="submit">Remove book</button>
+            <a class="button button-plain" href="{% url 'books:list' %}">Keep book</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

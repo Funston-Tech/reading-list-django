@@ -1,0 +1,46 @@
+{% extends "books/base.html" %}
+
+{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">Your personal library</p>
+        <h1>My reading list</h1>
+        <p class="intro">Keep track of what you want to read and what comes next.</p>
+    </div>
+    <a class="button" href="{% url 'books:create' %}">Add a book</a>
+</div>
+
+{% if books %}
+    <p class="book-count">{{ books|length }} book{{ books|length|pluralize }}</p>
+    <ul class="book-list">
+        {% for book in books %}
+            <li class="book-card">
+                <div class="book-details">
+                    <h2>{{ book.title }}</h2>
+                    <p>by {{ book.author }}</p>
+                </div>
+                <form class="status-form" method="post" action="{% url 'books:status' book.pk %}">
+                    {% csrf_token %}
+                    <label class="sr-only" for="status-{{ book.pk }}">Reading status for {{ book.title }}</label>
+                    <select id="status-{{ book.pk }}" name="status">
+                        {% for value, label in statuses %}
+                            <option value="{{ value }}" {% if book.status == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="button button-secondary button-small" type="submit">Save status</button>
+                </form>
+                <div class="book-actions">
+                    <a href="{% url 'books:edit' book.pk %}">Edit</a>
+                    <a class="danger-link" href="{% url 'books:delete' book.pk %}">Remove</a>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <section class="empty-state">
+        <h2>Your list is empty</h2>
+        <p>Add your first book to get started.</p>
+        <a class="button" href="{% url 'books:create' %}">Add a book</a>
+    </section>
+{% endif %}
+{% endblock %}
